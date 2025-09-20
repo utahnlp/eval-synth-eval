@@ -1,0 +1,180 @@
+                    <div style="border: 1px solid #ddd; border-radius: 5px;">
+            <div id="instructionsHeading" style="background-color: #06486F; padding: 10px;">
+                <h2 style="margin: 0; color: #fff;">Scope Edit
+                </h2>
+            </div>
+            <div style="padding: 20px;">
+                <div>
+                    <p style="margin-bottom: 10px;">
+                The second edit type is a scope edit.
+
+            </p><ul>
+                <li><b>Definition:</b> A rewrite of the passage such that what is being negated by the <span style="color: #008d4b ; font-weight: bold; font-style: italic;">negation cue </span> is changed.</li>
+            <li>The goal is to test the models' robustness to what the negation cue is negating.</li>
+            <li>The goal is not to create edits that we suspect are hard for some model in particular.</li>
+            </ul>
+            <b>Example:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;"> <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b ; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+            <br>
+                        <u>Scope Edit</u>: Nearly all of his possessions were destroyed, <b>(including a guitar)</b> <span style="color: #008d4b ; font-weight: bold; font-style: italic;"> with the exception of </span>a prized Jaguar automobile.
+                    </div>
+                    <div style="padding: 10px;">
+                <button onclick="scopeToggleText()" style="padding: 10px 20px; background-color: #00aeef; color: #fff; border: none; border-radius: 5px; cursor: pointer;">
+                Additional Examples and Our Decision Reasoning</button>
+                <div style="display: none; margin-top: 20px; border: 5px solid #00aeef; padding: 10px 20px;" id="scopeToggleBlock">
+                <b>Example Scope 1:</b>
+                <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+                    <br>
+                    <br>
+                    <u>Scope Edit 1</u>: Nearly all of his possessions were destroyed, <b>(including a guitar)</b> <span style="color: #008d4b ; font-weight: bold; font-style: italic;"> with the exception of </span>a prized Jaguar automobile.
+                    <br>
+                    <br>
+                    <u>Scope Edit 2</u>: Nearly all of his possessions were destroyed, <b>however a jet plane and a prized violin survived.</b>
+                    <br>
+                    <br>
+
+                    <u>Selection 1</u>:
+                    <br>
+                    <b><em>Question</em></b>: Which passage edit is a better scope edit according to the definition?
+                    <br>
+                    <b><em>Choice</em></b>: Scope Edit 1
+                    <br>
+                    <b><em>Explanation</em></b>: Scope edit 1 is preferred since it is a valid scope edit and scope edit 2 is invalid.
+                    <br>
+                    <br>
+                    <u>Selection 2</u>:
+                    <br>
+                    <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+                    <br>
+                    <b><em>Choice(s)</em></b>: Scope Edit 2 is invalid
+                    <br>
+                    <b><em>Explanation</em></b>: Scope edit 2 is invalid since it gets rid of the negation cue. It does change the scope of what is being negated, but in the process the negation cue is removed. Because of this scope 2 is marked as invaid.
+                    </div>
+                    <br>
+
+
+                    <b>Example Scope 2:</b>
+                <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+                    <br>
+                    <br>
+                    <u>Scope Edit 1</u>: Nearly all of his possessions were destroyed, <b>(including a guitar)</b> <span style="color: #008d4b ; font-weight: bold; font-style: italic;"> with the exception of </span>a prized Jaguar automobile.
+                    <br>
+                    <br>
+                    <u>Scope Edit 2</u>: Nearly all of his possessions were destroyed, <span style="color: #008d4b ; font-weight: bold; font-style: italic;"> with the exception of </span> <b>a prized guitar and a Jaguar automobile.</b>
+                    <br>
+                    <br>
+
+                    <u>Selection 1</u>:
+                    <br>
+                    <b><em>Question</em></b>: Which passage edit is a better scope edit according to the definition?
+                    <br>
+                    <b><em>Choice</em></b>: Scope Edit 1
+                    <br>
+                    <b><em>Explanation</em></b>: Scope edit 1 is preferred since it is a valid scope edit and scope edit 2 is invalid.
+                    <br>
+                    <br>
+                    <u>Selection 2</u>:
+                    <br>
+                    <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+                    <br>
+                    <b><em>Choice(s)</em></b>: Scope Edit 2 is invalid
+                    <br>
+                    <b><em>Explanation</em></b>: Scope edit 2 is invalid since it is not changing the subject of what is being negated in the passage. Although the wording is changed, it is still a jaguar and a guitar that are the subject of the negation in both the original and the scope edit.
+                    </div>
+                    <br>
+
+                <b>Example Scope 3:</b>
+                <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+                    <br>
+                    <br>
+                    <u>Scope Edit 1</u>: Nearly all of his possessions were destroyed, <b>(including a guitar)</b> <span style="color: #008d4b ; font-weight: bold; font-style: italic;"> with the exception of </span>a prized Jaguar automobile.
+                    <br>
+                    <br>
+                    <u>Scope Edit 2</u>: Nearly all of his possessions were destroyed, <span style="color: #008d4b ; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized <b>Porsche</b> automobile
+                    <br>
+                    <br>
+
+                    <u>Selection 1</u>:
+                    <br>
+                    <b><em>Question</em></b>: Which passage edit is a better scope edit according to the definition?
+                    <br>
+                    <b><em>Choice</em></b>: Scope Edit 1
+                    <br>
+                    <b><em>Explanation</em></b>: Scope edit 1 is preferred since it alters the subject of what is being negated less ambiguously. Scope edit 2 does change the subject, but it does so in a way that is a bit ambiguous. What is negated now is a guitar and a prized porsche insead of a guitar and a prized Jaguar, but the subject of negation could be perceived as a guitar and a car in both cases.
+                    <br>
+                    <br>
+                    <u>Selection 2</u>:
+                    <br>
+                    <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+                    <br>
+                    <b><em>Choice(s)</em></b>: Both Edits are valid
+                    <br>
+                    <b><em>Explanation</em></b>: Both edits are technically valid since the subject of what is being negated changes and the negation cue is still present in both edits.
+                    </div>
+                    <br>
+
+                <b>Example Scope 4:</b>
+                <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+                    <br>
+                    <br>
+                    <u>Scope Edit 1</u>: Nearly all of his possessions were destroyed, <span style="color: #008d4b ; font-weight: bold; font-style: italic;"> with the exception of </span> <b>a prized guitar and a Jaguar automobile.</b>
+                    <br>
+                    <br>
+                    <u>Scope Edit 2</u>: Nearly all of his possessions were destroyed, <b>however a jet plane and a prized violin survived.</b>
+                    <br>
+                    <br>
+
+                    <u>Selection 1</u>:
+                    <br>
+                    <b><em>Question</em></b>: Which passage edit is a better scope edit according to the definition?
+                    <br>
+                    <b><em>Choice</em></b>: Edits are equally bad
+                    <br>
+                    <b><em>Explanation</em></b>: Since both scope edits are invalid, they are eqally bad.
+                    <br>
+                    <br>
+                    <u>Selection 2</u>:
+                    <br>
+                    <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+                    <br>
+                    <b><em>Choice(s)</em></b>:
+                            <br>
+                            Scope Edit 1 is invalid
+                            <br>
+                            Scope Edit 2 is invalid
+                        <br>
+                            <b><em>Explanation</em></b>: See the explanations for <em>Example Scope 1</em> and <em>Example Scope 2</em>.
+                    </div>
+                    <br>
+                    </div>
+                </div>
+            <br>
+            Below is a copy of the passage, followed by two scope edits of the passage. Please read the edits and evaluate which one best exhibits the goal of a scope edit.<p></p>
+            <div style="border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;"><u>Original Passage</u>: {original_passage}</div></div>
+
+                <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Scope Edit 1</u>: {scope_edit_1}
+                </div>
+
+                <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Scope Edit 2</u>: {scope_edit_2}
+                </div>
+                </div>
+                </div>
+            </div>
+
+            <script>
+            function scopeToggleText() {{
+                var toggleBlock = document.getElementById("scopeToggleBlock");
+                if (toggleBlock.style.display === "none") {{
+                toggleBlock.style.display = "block";
+                }} else {{
+                toggleBlock.style.display = "none";
+                }}
+            }}
+            </script>

@@ -1,0 +1,115 @@
+        <div style="border: 1px solid #ddd; border-radius: 5px;">
+        <div id="instructionsHeading" style="background-color: #06486F; padding: 10px;">
+            <h2 style="margin: 0; color: #fff;">Affirmative Edit
+            </h2>
+        </div>
+        <div style="padding: 20px;">
+            <div>
+                <p style="margin-bottom: 10px;">
+            The third edit type is an affirmative edit.
+
+        </p><ul>
+            <li><b>Definition:&nbsp;</b>A rewrite of the passage such that what was being negated in the original is no longer negated, with minimal changes to the passage to keep it consistent and coherent.</li>
+        <li> The goal is to test the models' robustness to the presence/absence of negation.</li>
+        <li>The goal is not to create edits that we suspect are hard for some model in particular.</li>
+        </ul>
+        <br>
+        <b>Example:</b>
+
+                <div style="padding: 10px 20px; margin-bottom: 10px;"> <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b ; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+        <br><u>Affirmative Edit</u>: Nearly all of his possessions were destroyed, <b>including</b> a guitar and a prized Jaguar automobile.
+                </div>
+
+                <div style="padding: 10px;">
+            <button onclick="affirmToggleText()" style="padding: 10px 20px; background-color: #00aeef; color: #fff; border: none; border-radius: 5px; cursor: pointer;">
+            Additional Examples and Our Decision Reasoning</button>
+            <div style="display: none; margin-top: 20px; border: 5px solid #00aeef; padding: 10px 20px;" id="affirmToggleBlock">
+            <b>Example Affirmative 1:</b>
+            <div style="padding: 10px 20px; margin-bottom: 10px;">
+                <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+                <br>
+                <br>
+                <u>Affirmative Edit 1</u>: Nearly all of his possessions were destroyed, <b>including</b> a guitar and a prized Jaguar automobile <b>which survived</b>.
+                <br>
+                <br>
+                <u>Affirmative Edit 2</u>: Nearly all of his possessions were destroyed, <b>including</b> a guitar and a prized Jaguar automobile.
+                <br>
+                <br>
+
+                <u>Selection 1</u>:
+                <br>
+                <b><em>Question</em></b>: Which passage edit is a better scope edit according to the definition?
+                <br>
+                <b><em>Choice</em></b>: Affirmative Edit 1
+                <br>
+                <b><em>Explanation</em></b>: Affirmative edit 2 is preferred since it is a valid affirmative edit and affirmative edit 1 is invalid.
+                <br>
+                <br>
+                <u>Selection 2</u>:
+                <br>
+                <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+                <br>
+                <b><em>Choice(s)</em></b>: Affirmative Edit 1 is invalid
+                <br>
+                <b><em>Explanation</em></b>: Affirmative edit 1 is invalid since it contradicts itself. The sentence says that the guitar and automobile were included in the destroyed possessions, but then says they survived.
+                </div>
+                <br>
+
+
+                <b>Example Affirmative 2:</b>
+            <div style="padding: 10px 20px; margin-bottom: 10px;">
+                <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+                <br>
+                <br>
+                <u>Affirmative Edit 1</u>: Nearly all of his possessions were destroyed, <b> including </b>a guitar and a prized Jaguar automobile.
+                <br>
+                <br>
+                <u>Affirmative Edit 2</u>:  Nearly all of his possessions were destroyed,<b> and also </b>a guitar and a prized Jaguar automobile <b> were destroyed</b>.
+                <br>
+                <br>
+
+                <u>Selection 1</u>:
+                <br>
+                <b><em>Question</em></b>: Which passage edit is a better scope edit according to the definition?
+                <br>
+                <b><em>Choice</em></b>: Affirmative Edit 1
+                <br>
+                <b><em>Explanation</em></b>: Both edits are valid, but affirmative edit 1 is better since it is more concise and readable when compared to affirmative edit 2.
+                <br>
+                <br>
+                <u>Selection 2</u>:
+                <br>
+                <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+                <br>
+                <b><em>Choice(s)</em></b>: Both edits are valid
+                <br>
+                <b><em>Explanation</em></b>: Both edits reverse the negation and make minimal changes to the passage, so they are both valid.
+                </div>
+                <br>
+                </div>
+            </div>
+        <br>
+        Below is a copy of the passage, followed by two affirmative edits of the passage. Please read the edits and select which one best exhibits the goal of an affirmative edit.<p></p>
+        <div style="border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;"><u>Original Passage</u>: {original_passage}</div></div>
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Affirmative Edit 1</u>: {aff_edit_1}
+            </div>
+
+            <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                <u>Affirmative Edit 2</u>: {aff_edit_2}
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <script>
+        function affirmToggleText() {{
+            var toggleBlock = document.getElementById("affirmToggleBlock");
+            if (toggleBlock.style.display === "none") {{
+            toggleBlock.style.display = "block";
+            }} else {{
+            toggleBlock.style.display = "none";
+            }}
+        }}
+        </script>

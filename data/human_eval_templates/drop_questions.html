@@ -1,0 +1,168 @@
+        <div style="border: 1px solid #ddd; border-radius: 5px;">
+        <div style="background-color: #06486F; padding: 10px;" id="instructionsHeading">
+            <h2 style="margin: 0; color: #fff;">Questions</h2>
+        </div>
+        <div style="padding: 20px;">
+            <div>
+            <p style="margin-bottom: 10px;">First you will evaluate two questions using a provided passage as context.</p>
+            <ul>
+                <li><b>Definition:&nbsp;</b>The question must involve some kind of complex reasoning and must require looking at more than one part of the passage to answer.</li>
+                <li>The question must be answerable using one of three answer types:
+						<ul>
+							<li>Spans of text from either the question or the passage</li>
+							<li>A Date </li>
+							<li>Numbers, for questions which explicitly state a specific unit of measurement (e.g. "How many <i>yards</i> did Brady run?")</li>
+						</ul></li>
+				<li>The goal of the questions are to test a models ability to perform discrete operations (such as addition, counting, sorting, etc) ovet the content of passages.</li>
+				<li>The goal is <b>not</b> to create questions that we suspect are hard for some model in particular.</li>
+            </ul>
+            <div>
+                <br>
+                <b>Example:</b>
+                <div style="padding: 10px 20px; margin-bottom: 10px;">
+                <u>Passage</u>: In
+                <span style="color: #008d4b; font-weight: bold; font-style: italic;">1517, the seventeen-year-old King sailed to Castile</span>. There, his Flemish court . . . . <span style="color: #008d4b; font-weight: bold; font-style: italic;">In May 1518, Charles
+traveled to Barcelona in Aragon</span>.
+                <br><br>
+                <u>Good Question</u>: Where did Charles travel to ﬁrst, Castile or Barcelona?<br>
+                <u>Invalid Question</u>: In what year did Charles travel to Barcelona?
+
+<br><br>
+					<u>Explanation</u>: The first question requires identification and association of dates with relevant events, and comparison of these dates to identify the answer. The second question requires only the identification and association of a single numerical value to an event.
+                </div>
+
+                <div style="padding: 10px;">
+                <button style="padding: 10px 20px; background-color: #00aeef; color: #fff; border: none; border-radius: 5px; cursor: pointer;" onclick="questionToggleText()">
+                    Additional Examples and Our Decision Reasoning
+                </button>
+                <div id="questionToggleBlock" style="display: none; margin-top: 20px; border: 5px solid #00aeef; padding: 10px 20px;">
+                    <b>Example Question 1:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Passage</u>: That year, his <span style="color: #117864; font-weight: bold; font-style: italic;">Untitled (1981)</span>, a painting of a haloed,
+black-headed man with a bright red skeletal body, depicted amid the artists signature scrawls, was <span style="color: #117864; font-weight: bold; font-style: italic;">sold by
+Robert Lehrman for $16.3 million, well above its $12
+						million high estimate.</span>
+                    <br><br>
+                    <u>Question 1</u>: How many more dollars was the Untitled
+(1981) painting sold
+for than the 12 million
+dollar estimation?<br>
+                    <u>Question 2</u>: How much was the Untitled (1981) painting sold for?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which question is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Question 1<br>
+                    <b><em>Explanation</em></b>: Question 1 is valid as it requires discrete reasoning (subtraction) over multiple spans of the passage to answer. Question 1 is better according to the definition as it is valid while Question 2 is invalid.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the questions invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>: Question 2 is invalid<br>
+                    <b><em>Explanation</em></b>: Question 2 is invalid as it is directly answerable from a single span in the passage.
+                    </div>
+                    <br>
+
+                    <b>Example Question 2:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Passage</u>: In 1970, to commemorate the 100th anniversary of the
+founding of Baldwin City, <span style="color: #943126; font-weight: bold; font-style: italic;">Baker University professor
+and playwright Don Mueller and Phyllis E. Braun,
+Business Manager, produced a musical play entitled
+						The Ballad Of Black Jack</span> to tell the story of the events
+that led up to the battle.
+                    <br><br>
+                    <u>Question 1</u>: Who was the University professor that
+helped produce The
+Ballad Of Black Jack,
+Ivan Boyd or Don
+Mueller?<br>
+                    <u>Question 2</u>: What was the name of the battle that the Ballad of Black Jack was based on.
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which question is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Question 1<br>
+                    <b><em>Explanation</em></b>: Question 1 is preferred since it is a valid question, and Question 2 is invalid. Question 1 is valid as it requires discrete reasoning in the form of selection of a span of the passage to answer.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the questions invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>: Question 2 is invalid<br>
+                    <b><em>Explanation</em></b>: This question is invalid because it is not directly answerable using only the context of the provided passage. The question must be answerable using one of three answer types:
+						<ul>
+							<li>Spans of text from either the question or the passage</li>
+							<li>A Date </li>
+							<li>Numbers (for questions which explicitly state a specific unit of measurement (e.g. "How many <i>yards</i> did Brady run?")
+						</ul>
+                    </div>
+                    <br>
+
+                    <b>Example Question 3:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Passage</u>: Denver would retake the lead with kicker <span style="color: #9a7d0a; font-weight: bold; font-style: italic;">Matt Prater nailing a 43-yard ﬁeld goal</span>, yet Carolina answered as
+kicker <span style="color: #9a7d0a; font-weight: bold; font-style: italic;">John Kasay ties the game with a 39-yard ﬁeld
+						goal</span>. . . . Carolina closed out the half with <span style="color: #9a7d0a; font-weight: bold; font-style: italic;">Kasay nailing a 44-yard ﬁeld goal</span>. . . . In the fourth quarter, Carolina sealed the win with <span style="color: #9a7d0a; font-weight: bold; font-style: italic;">Kasay's 42-yard ﬁeld goal</span>
+                    <br><br>
+                    <u>Question 1</u>: Which kicker kicked
+the most ﬁeld goals?<br>
+                    <u>Question 2</u>: What was the total yardage of successful field goals kicked in this game?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which question is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Questions are equally good<br>
+                    <b><em>Explanation</em></b>: Both questions are valid, as both require discrete reasoning (count and sort for question 1 and addition for question 2) over multiple spans in the passage.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the questions invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>: Both Questions are valid<br>
+                    <b><em>Explanation</em></b>: Again both questions are valid as they fulfill the guidelines for a valid question.
+                    </div>
+                    <br>
+
+                    <b>Example Question 4:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Passage</u>: <span style="color: #5b2c6f; font-weight: bold; font-style: italic;">James Douglas</span> was the second son of Sir George Douglas of Pittendreich, and Elizabeth Douglas, daughter
+David Douglas of Pittendreich. Before <span style="color: #5b2c6f; font-weight: bold; font-style: italic;">1543 he married Elizabeth</span>, daughter of James Douglas, 3rd Earl of
+Morton. <span style="color: #5b2c6f; font-weight: bold; font-style: italic;">In 1553 James Douglas succeeded to the title
+						and estates of his father-in-law</span>.
+                    <br><br>
+                    <u>Question 1</u>: Who was Sir George Douglas the son of?<br>
+                    <u>Question 2</u>: In what year did James Douglas succeed to the title and estates of his father-in-law?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which question is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Questions are equally bad<br>
+                    <b><em>Explanation</em></b>: Both questions are invalid, so both are equally bad.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the questions invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>:<br>
+                    Question 1 is invalid<br>
+                    Question 2 is invalid<br>
+                    <b><em>Explanation</em></b>: Question 1 is invalid since it is not answerable by the information provided in the passage. Question 2 is invalid since it is directly answerable by information from the passage, and does not require any discrete reasoning to answer.
+                    </div>
+                </div>
+                </div>
+                <br>
+
+                <p style="margin-bottom: 10px;">Below is a provided passage and two questions about this passage. Using <b>only</b> this passage as context, please evaluate which question best exhibits the goal of a question according to the criteria specified above, as well as the validity of both questions.</p>
+                <div style="border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                <u>Passage</u>: {passage}
+                </div>
+
+                <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Question 1</u>: {question_1}
+                </div>
+                <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Question 2</u>: {question_2}
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <script>
+        function questionToggleText() {{
+            var toggleBlock = document.getElementById("questionToggleBlock");
+            toggleBlock.style.display = (toggleBlock.style.display === "none" ? "block" : "none");
+        }}
+        </script>

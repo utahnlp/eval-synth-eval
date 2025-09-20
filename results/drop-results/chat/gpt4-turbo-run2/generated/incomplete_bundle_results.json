@@ -1,0 +1,144 @@
+Results for bundle: 0/18 
+
+Model responses: ['1.4', '']
+
+Gold responses: [('1.3',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0}}
+
+Results for bundle: 1/18 
+
+Model responses: ['83', '']
+
+Gold responses: [('83',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 2/18 
+
+Model responses: ['102', '']
+
+Gold responses: [('102',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 3/18 
+
+Model responses: ['59', '']
+
+Gold responses: [('59',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 4/18 
+
+Model responses: ['', '3']
+
+Gold responses: ['', ('3',)]
+
+Scoring results: {'compositional': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 5/18 
+
+Model responses: ['20', '']
+
+Gold responses: [('9',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0}}
+
+Results for bundle: 6/18 
+
+Model responses: ['73', '']
+
+Gold responses: [('73',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 7/18 
+
+Model responses: ['14', '']
+
+Gold responses: [('10',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0}}
+
+Results for bundle: 8/18 
+
+Model responses: ['10', '']
+
+Gold responses: [('10',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 9/18 
+
+Model responses: ['19', '']
+
+Gold responses: [('19',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 10/18 
+
+Model responses: ['19', '']
+
+Gold responses: [('19',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 11/18 
+
+Model responses: ['5', '']
+
+Gold responses: [('5',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 12/18 
+
+Model responses: ['63', '']
+
+Gold responses: [('63',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 13/18 
+
+Model responses: ['34', '']
+
+Gold responses: [('34',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 14/18 
+
+Model responses: ['144', '']
+
+Gold responses: [('144',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 15/18 
+
+Model responses: ['88858', '']
+
+Gold responses: [('93679',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0}}
+
+Results for bundle: 16/18 
+
+Model responses: ['14488', '']
+
+Gold responses: [('15476',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0}}
+
+Results for bundle: 17/18 
+
+Model responses: ['', '-3190.5']
+
+Gold responses: ['', ('3010.5',)]
+
+Scoring results: {'compositional': {'em': 0, 'f1': 0}}
+

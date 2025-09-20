@@ -1,0 +1,144 @@
+Results for bundle: 0/18 
+
+Model responses: ['18.10', '']
+
+Gold responses: [('28.1',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0}}
+
+Results for bundle: 1/18 
+
+Model responses: ['1', '']
+
+Gold responses: [('22',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0}}
+
+Results for bundle: 2/18 
+
+Model responses: ['N/A', '']
+
+Gold responses: [('133',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0}}
+
+Results for bundle: 3/18 
+
+Model responses: ['2', '']
+
+Gold responses: [('2',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 4/18 
+
+Model responses: ['', '7']
+
+Gold responses: ['', ('7',)]
+
+Scoring results: {'compositional': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 5/18 
+
+Model responses: ['3', '']
+
+Gold responses: [('3',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 6/18 
+
+Model responses: ['130', '']
+
+Gold responses: [('130',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 7/18 
+
+Model responses: ['3', '']
+
+Gold responses: [('3',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 8/18 
+
+Model responses: ['6', '']
+
+Gold responses: [('6',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 9/18 
+
+Model responses: ['4', '']
+
+Gold responses: [('4',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 10/18 
+
+Model responses: ['5-yard TD pass\n\n5-yard TD pass', '']
+
+Gold responses: [('5-yard TD pass',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0.89}}
+
+Results for bundle: 11/18 
+
+Model responses: ['an untitled Basquiat work from 1981 sold at Sothebys in New York', '']
+
+Gold responses: [('untitled Basquiat work from 1981',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0.62}}
+
+Results for bundle: 12/18 
+
+Model responses: ['Donte Stallworth', '']
+
+Gold responses: [('Stallworth',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0.67}}
+
+Results for bundle: 13/18 
+
+Model responses: ['Randy Moss', '']
+
+Gold responses: [('Kyle Eckel',), '']
+
+Scoring results: {'gen_q': {'em': 0, 'f1': 0}}
+
+Results for bundle: 14/18 
+
+Model responses: ['Ron Dayne', '']
+
+Gold responses: [('Ron Dayne',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 15/18 
+
+Model responses: ['124853', '']
+
+Gold responses: [('124853',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 16/18 
+
+Model responses: ['1261', '']
+
+Gold responses: [('1261',), '']
+
+Scoring results: {'gen_q': {'em': 1.0, 'f1': 1.0}}
+
+Results for bundle: 17/18 
+
+Model responses: ['', '1210']
+
+Gold responses: ['', ('1210',)]
+
+Scoring results: {'compositional': {'em': 1.0, 'f1': 1.0}}
+

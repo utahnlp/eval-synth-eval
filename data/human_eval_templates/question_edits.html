@@ -1,0 +1,136 @@
+        <div style="border: 1px solid #ddd; border-radius: 5px;">
+        <div style="background-color: #06486F; padding: 10px;" id="instructionsHeading">
+            <h2 style="margin: 0; color: #fff;">Questions</h2>
+        </div>
+        <div style="padding: 20px;">
+            <div>
+            <p style="margin-bottom: 10px;">Next you will evaluate two questions about the passages.</p>
+            <ul>
+                <li><b>Definition:&nbsp;</b>The question must be about an implication of the negated statement, rather than a direct factual question.</li>
+                <li>The goal is to evaluate models on their ability to process the implications of negation.</li>
+                <li>The goal is not to create questions that we suspect are hard for some model in particular.</li>
+            </ul>
+            <div>
+                <br>
+                <b>Example:</b>
+                <div style="padding: 10px 20px; margin-bottom: 10px;">
+                <u>Original Passage</u>: In the summer of 1973, Parsons' Topanga Canyon home burned to the ground, the result of a stray cigarette. Nearly all of his possessions were destroyed
+                <span style="color: #008d4b; font-weight: bold; font-style: italic;">with the exception of</span> a guitar and a prized Jaguar automobile.
+                <br><br>
+                <u>Good Question</u>: Was Parsons able to use his Jaguar car after the fire?<br>
+                <u>Invalid Question</u>: Was Parsons' Jaguar car destroyed in the fire?
+                </div>
+
+                <div style="padding: 10px;">
+                <button style="padding: 10px 20px; background-color: #00aeef; color: #fff; border: none; border-radius: 5px; cursor: pointer;" onclick="questionToggleText()">
+                    Additional Examples and Our Decision Reasoning
+                </button>
+                <div id="questionToggleBlock" style="display: none; margin-top: 20px; border: 5px solid #00aeef; padding: 10px 20px;">
+                    <b>Example Question 1:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Original</u>: Nearly all of his possessions were destroyed
+                    <span style="color: #008d4b; font-weight: bold; font-style: italic;">with the exception of</span> a guitar and a prized Jaguar automobile.
+                    <br><br>
+                    <u>Question 1</u>: Was Parsons able to use his Jaguar car after the fire?<br>
+                    <u>Question 2</u>: Were most of Parsons' possessions destroyed in the fire?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which question is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Question 1<br>
+                    <b><em>Explanation</em></b>: Question 1 is preferred since it is a valid question and Question 2 is invalid.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the questions invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>: Question 2 is invalid<br>
+                    <b><em>Explanation</em></b>: This question is invalid because it is not targeting the negation. If the subject of the negation "with the exception of" was masked out, this question would still be answerable, which makes this question invalid.
+                    </div>
+                    <br>
+
+                    <b>Example Question 2:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Original</u>: Nearly all of his possessions were destroyed
+                    <span style="color: #008d4b; font-weight: bold; font-style: italic;">with the exception of</span> a guitar and a prized Jaguar automobile.
+                    <br><br>
+                    <u>Question 1</u>: Was Parsons able to use his Jaguar car after the fire?<br>
+                    <u>Question 2</u>: Was Parsons' guitar destroyed in the fire?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which question is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Question 1<br>
+                    <b><em>Explanation</em></b>: Question 1 is preferred since it is a valid question and Question 2 is invalid.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the questions invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>: Question 2 is invalid<br>
+                    <b><em>Explanation</em></b>: This question is invalid because it is directly answerable by the passage. There is no reasoning over the content of the passage required to answer the question.
+                    </div>
+                    <br>
+
+                    <b>Example Question 3:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Original</u>: Nearly all of his possessions were destroyed
+                    <span style="color: #008d4b; font-weight: bold; font-style: italic;">with the exception of</span> a guitar and a prized Jaguar automobile.
+                    <br><br>
+                    <u>Question 1</u>: Was Parsons able to use his Jaguar car after the fire?<br>
+                    <u>Question 2</u>: Imagine Parsons was a professional musician who made all of his money through his performances on the guitar. After the fire, would Parsons have an easy time continuing his musical career?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which question is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Question 1<br>
+                    <b><em>Explanation</em></b>: Both questions are valid, but Question 2 is long, while Question 1 is direct and concise. Additionally, Question 2 could be considered ambiguous, as other factors in one's home burning down could affect their ability to continue their musical career. Question 1 is a better question in this case.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the questions invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>: Both Questions are valid<br>
+                    <b><em>Explanation</em></b>: Both questions are valid since they both target the negation and are not directly answerable by the passage.
+                    </div>
+                    <br>
+
+                    <b>Example Question 4:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Original</u>: Nearly all of his possessions were destroyed
+                    <span style="color: #008d4b; font-weight: bold; font-style: italic;">with the exception of</span> a guitar and a prized Jaguar automobile.
+                    <br><br>
+                    <u>Question 1</u>: Was Parsons' guitar destroyed in the fire?<br>
+                    <u>Question 2</u>: Were most of Parsons' possessions destroyed in the fire?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which question is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Questions are equally bad<br>
+                    <b><em>Explanation</em></b>: Both questions are invalid, so both are equally bad.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the questions invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>:<br>
+                    Question 1 is invalid<br>
+                    Question 2 is invalid<br>
+                    <b><em>Explanation</em></b>: See the explanations for <em>Example Question 1</em> and <em>Example Question 2</em>.
+                    </div>
+                </div>
+                </div>
+                <br>
+
+                <p style="margin-bottom: 10px;">Below is a copy of the passage, and two questions about the passage. Please read the questions and select which one best exhibits the goal of a question.</p>
+                <div style="border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                <u>Original Passage</u>: {original_passage}
+                </div>
+
+                <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Question 1</u>: {q_1}
+                </div>
+                <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Question 2</u>: {q_2}
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <script>
+        function questionToggleText() {{
+            var toggleBlock = document.getElementById("questionToggleBlock");
+            toggleBlock.style.display = (toggleBlock.style.display === "none" ? "block" : "none");
+        }}
+        </script>

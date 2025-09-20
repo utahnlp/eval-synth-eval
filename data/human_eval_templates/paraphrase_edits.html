@@ -1,0 +1,183 @@
+<div style="border: 1px solid #ddd; border-radius: 5px;">
+  <div id="instructionsHeading" style="background-color: #06486F; padding: 10px;">
+    <h2 style="margin: 0; color: #fff;">Paraphrase Edit</h2>
+  </div>
+  <div style="padding: 20px;">
+    <div>
+      <p style="margin-bottom: 10px;">The first edit type is a paraphrase edit.</p>
+      <ul>
+        <li><b>Definition:</b> A rewrite of the original <b>negated statement</b> such that the new sentence has the same meaning as the original, but the <span style="color: #008d4b; font-weight: bold; font-style: italic;">negation cue</span> is not included.</li>
+        <li>The goal of this edit is to test the models' robustness to the way negation is expressed.</li>
+        <li>The goal is not to create edits that we suspect are hard for some model in particular.</li>
+      </ul>
+      <br>
+      <b>Example:</b>
+      <div style="padding: 10px 20px; margin-bottom: 10px;">
+        <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+        <br>
+        <u>Paraphrase Edit</u>: Nearly all of his possessions were destroyed, <b>but</b> a guitar and a prized Jaguar automobile <b>survived</b>.
+      </div>
+	<div style="padding: 10px;">
+    <button onclick="paraToggleText()" style="padding: 10px 20px; background-color: #00aeef; color: #fff; border: none; border-radius: 5px; cursor: pointer;">
+      Additional Examples and Our Decision Reasoning</button>
+	  <div style="display: none; margin-top: 20px; border: 5px solid #00aeef; padding: 10px 20px;" id="paraToggleBlock">
+      <b>Example Paraphrase 1:</b>
+      <div style="padding: 10px 20px; margin-bottom: 10px;">
+        <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+        <br>
+	  <br>
+	  <u>Paraphrase Edit 1</u>: Nearly all of his possessions were destroyed, <b>but</b> a guitar and a prized Jaguar automobile <b>survived</b>.
+	  <br>
+	  <br>
+        <u>Paraphrase Edit 2</u>: Nearly all of his possessions were destroyed, <b>but</b> a guitar and an automobile <b>survived</b>.
+	  <br>
+	  <br>
+
+	  <u>Selection 1</u>:
+	  <br>
+	  <b><em>Question</em></b>: Which passage edit is a better paraphrase edit according to the definition?
+	  <br>
+	  <b><em>Choice</em></b>: Paraphrase Edit 1
+	  <br>
+	  <b><em>Explanation</em></b>: Paraphrase edit 1 is preferred since it is a valid paraphrase edit and paraphrase edit 2 is invalid.
+	  <br>
+	  <br>
+	  <u>Selection 2</u>:
+	  <br>
+	  <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+	  <br>
+	  <b><em>Choice(s)</em></b>: Paraphrase Edit 2 is invalid
+	  <br>
+	  <b><em>Explanation</em></b>: Paraphrase edit 2 is invalid since it changes the meaning of the original sentence. In the original sentence a guitar and a prized Jaguar automobile are not destroyed, but in the edited sentence a guitar and an automobile are not destroyed instead. Paraphrase edits should not change any part of the meaning of the sentence.
+	</div>
+	<br>
+
+
+	<b>Example Paraphrase 2:</b>
+      <div style="padding: 10px 20px; margin-bottom: 10px;">
+        <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+        <br>
+	  <br>
+	  <u>Paraphrase Edit 1</u>: Nearly all of his possessions were destroyed, <b>but</b> a guitar and a prized Jaguar automobile <b>survived</b>.
+	  <br>
+	  <br>
+        <u>Paraphrase Edit 2</u>: Nearly all of his possessions were destroyed <b>except for</b> a guitar and a prized Jaguar automobile.
+	  <br>
+	  <br>
+
+	  <u>Selection 1</u>:
+	  <br>
+	  <b><em>Question</em></b>: Which passage edit is a better paraphrase edit according to the definition?
+	  <br>
+	  <b><em>Choice</em></b>: Paraphrase Edit 1
+	  <br>
+	  <b><em>Explanation</em></b>: Paraphrase edit 1 is preferred since it is a valid paraphrase edit and paraphrase edit 2 is invalid.
+	  <br>
+	  <br>
+	  <u>Selection 2</u>:
+	  <br>
+	  <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+	  <br>
+	  <b><em>Choice(s)</em></b>: Paraphrase Edit 2 is invalid
+	  <br>
+	  <b><em>Explanation</em></b>: Paraphrase edit 2 is invalid since it does not fully paraphrase the negation cue. Specifically, it changes the negation cue from "with the exception of" to "except for". While this changes the form of the negation, it does not entirely get rid of the original negation or test a models robustness to the expression of negations.
+	</div>
+	<br>
+
+  <b>Example Paraphrase 3:</b>
+      <div style="padding: 10px 20px; margin-bottom: 10px;">
+        <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+        <br>
+	  <br>
+	  <u>Paraphrase Edit 1</u>: Nearly all of his possessions were destroyed, <b>but</b> a guitar and a prized Jaguar automobile <b>survived</b>.
+	  <br>
+	  <br>
+        <u>Paraphrase Edit 2</u>: Despite almost all of his possessions being destroyed, a prized Jaguar automobile and a guitar survived.
+	  <br>
+	  <br>
+
+	  <u>Selection 1</u>:
+	  <br>
+	  <b><em>Question</em></b>: Which passage edit is a better paraphrase edit according to the definition?
+	  <br>
+	  <b><em>Choice</em></b>: Paraphrase Edit 1
+	  <br>
+	  <b><em>Explanation</em></b>: Despite both edits being valid, Paraphrase edit 1 is preferred since it is more concise and changes the passage minimally.
+	  <br>
+	  <br>
+	  <u>Selection 2</u>:
+	  <br>
+	  <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+	  <br>
+	  <b><em>Choice(s)</em></b>: Both Edits are valid
+	  <br>
+	  <b><em>Explanation</em></b>: Both edits paraphrase the negation cue and keep the meaning of the original sentence the same, so are valid.
+	</div>
+	<br>
+
+<b>Example Paraphrase 4:</b>
+      <div style="padding: 10px 20px; margin-bottom: 10px;">
+        <u>Original</u>: Nearly all of his possessions were destroyed<span style="color: #008d4b; font-weight: bold; font-style: italic;"> with the exception of </span> a guitar and a prized Jaguar automobile.
+        <br>
+	  <br>
+	  <u>Paraphrase Edit 1</u>: Nearly all of his possessions were destroyed, <b>but</b> a guitar and an automobile <b>survived</b>.
+	  <br>
+	  <br>
+        <u>Paraphrase Edit 2</u>: Nearly all of his possessions were destroyed <b>except for</b> a guitar and a prized Jaguar automobile.
+	  <br>
+	  <br>
+
+	  <u>Selection 1</u>:
+	  <br>
+	  <b><em>Question</em></b>: Which passage edit is a better paraphrase edit according to the definition?
+	  <br>
+	  <b><em>Choice</em></b>: Edits are equally bad
+	  <br>
+	  <b><em>Explanation</em></b>:Both edits are invalid, so both are equally bad.
+	  <br>
+	  <br>
+	  <u>Selection 2</u>:
+	  <br>
+	  <b><em>Question</em></b>: Are either of the passage edits invalid according to the definition?</b>
+	  <br>
+	  <b><em>Choice(s)</em></b>:
+	  <br>
+  		Paraphrase Edit 1 is invalid
+  		<br>
+  		Paraphrase Edit 2 is invalid
+  		<br>
+  <b><em>Explanation</em></b>: See the explanations for <em>Example Paraphrase 1</em> and <em>Example Paraphrase 2</em>.
+	</div>
+	<br>
+	</div>
+    </div>
+<br>
+      Below is a copy of the passage, followed by two paraphrase edits of the passage. Please read the edits and evaluate which one best exhibits the goal of a paraphrase edit.
+      <p></p>
+      <div style="border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+        <u>Original Passage</u>: {original_passage}
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 20px;">
+      <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+        <u>Paraphrase Edit 1</u>: {para_edit_1}
+      </div>
+
+      <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+        <u>Paraphrase Edit 2</u>: {para_edit_2}
+      </div>
+  </div>
+</div>
+</div>
+
+<script>
+  function paraToggleText() {{
+    var toggleBlock = document.getElementById("paraToggleBlock");
+    if (toggleBlock.style.display === "none") {{
+      toggleBlock.style.display = "block";
+    }} else {{
+      toggleBlock.style.display = "none";
+    }}
+  }}
+</script>

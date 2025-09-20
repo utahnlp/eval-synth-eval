@@ -1,0 +1,164 @@
+<div style="border: 1px solid #ddd; border-radius: 5px;">
+        <div id="instructionsHeading" style="background-color: #06486F; padding: 10px;">
+            <h2 style="margin: 0; color: #fff;">Compositional Edits</h2>
+        </div>
+        <div style="padding: 20px;">
+            <div>
+            <p style="margin-bottom: 10px;">Now you will evaluate two edits of a question using a passage and the original question as context.</p>
+            <ul>
+                <li><b>Definition:&nbsp;</b>The edit must add an additional reasoning step to the original question.</li>
+                <li>The question edits must be answerable using one of three answer types:
+						<ul>
+							<li>Spans of text from either the question or the passage</li>
+							<li>A Date </li>
+							<li>Numbers, for questions which explicitly state a specific unit of measurement (e.g. "How many <i>yards</i> did Brady run?")</li>
+						</ul></li>
+				<li>The goal of this edit is to test a models robustness to the questions when compositional reasoning is introduced.</li>
+				<li>The goal is <b>not</b> to create edits that we suspect are hard for some model in particular.</li>
+            </ul>
+            <div>
+                <br>
+                <b>Example:</b>
+                <div style="padding: 10px 20px; margin-bottom: 10px;">
+                <u>Passage</u>:  Coming off a bye week, the Bears battled rival Detroit Lions on Monday Night Football. The team kept the Lions from scoring until the fourth quarter, and forced four takeaways. The first turnover forced was in the first half, when Lance Briggs stripped the ball from Mikel Leshoure, which was recovered by Julius Peppers. The second and third turnovers were forced in the third quarter on Zack Bowman's muffed punt recovery, and Brian Urlacher recovering Joique Bell's fumble. The final turnover occurred when Lions quarterback Matthew Stafford's pass was intercepted by D. J. Moore. The Bears struck first on Jay Cutler's touchdown pass to Brandon Marshall, and Robbie Gould kicked a field goal to increase the first half score to 10-0. During the game, Lions defensive tackle Ndamukong Suh threw Cutler to the ground, injuring his ribs. Cutler was eventually replaced by Jason Campbell for a play, before returning to the game. In the second half, Gould kicked another field goal, and prevented the Lions from scoring until the final 36 seconds of the game, when Stafford threw a 12-yard touchdown pass to Ryan Broyles to narrow the margin to six points, but the Bears sealed the victory by recovering the ensuring onside kick.
+                <br>
+				<br>
+				<u>Original Question</u>: How many touchdowns did the Lions score?
+				<br>
+				<br>
+                <u>Good Edit</u>: How many touchdowns did the Lions score in the second half?<br>
+                <u>Invalid Edit</u>: How many touchdowns did the Bears score?
+					<br>
+					<br>
+					<u>Explanation</u>:The first edit adds an additional constraint to the counting problem in the original question. So now each touchdown is counted only after the event is associated with another event that identifies it as occuring within the second half of the game. The second edit is just changing the subject which the question is asking about. It does not alter the reasoning steps required to answer the question.
+                </div>
+
+                <div style="padding: 10px;">
+                <button style="padding: 10px 20px; background-color: #00aeef; color: #fff; border: none; border-radius: 5px; cursor: pointer;" onclick="compositionalToggleText()">
+                    Additional Examples and Our Decision Reasoning
+                </button>
+                <div style="display: none; margin-top: 20px; border: 5px solid #00aeef; padding: 10px 20px;" id="compositionalToggleBlock">
+                    <b>Example Edit 1:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Passage</u>: Coming off a bye week, the Bears battled rival Detroit Lions on Monday Night Football. The team kept the Lions from scoring until the fourth quarter, and forced four takeaways. The first turnover forced was in the first half, when Lance Briggs stripped the ball from Mikel Leshoure, which was recovered by Julius Peppers. The second and third turnovers were forced in the third quarter on Zack Bowman's muffed punt recovery, and Brian Urlacher recovering Joique Bell's fumble. The final turnover occurred when Lions quarterback Matthew Stafford's pass was intercepted by D. J. Moore. The Bears struck first on Jay Cutler's touchdown pass to Brandon Marshall, and Robbie Gould kicked a field goal to increase the first half score to 10-0. During the game, Lions defensive tackle Ndamukong Suh threw Cutler to the ground, injuring his ribs. Cutler was eventually replaced by Jason Campbell for a play, before returning to the game. In the second half, Gould kicked another field goal, and prevented the Lions from scoring until the final 36 seconds of the game, when Stafford threw a 12-yard touchdown pass to Ryan Broyles to narrow the margin to six points, but the Bears sealed the victory by recovering the ensuring onside kick.
+                    <br>
+				<br>
+				<u>Original Question</u>: Which team scored first?
+				<br>
+				<br>
+                <u>Edit 1</u>: Which team scored first in the second half?<br>
+                <u>Edit 2</u>: Which team scored last?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which compositional edit is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Edit 1<br>
+                    <b><em>Explanation</em></b>: Edit 1 is valid as adds an additional reasoning step to the original question. In addition to having to identify the team which scored first, the question requires isolating which events take place in the second quarter as well.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the edits invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>: Edit 2 is invalid<br>
+                    <b><em>Explanation</em></b>: Edit 2 is invalid as it does not take an additional reasoning step to answer over the original question. While the scope of what is being asked in the question is different the reasoning steps are the same: A scoring instance must be identified according to some singular criteria, and the team which carried out that scoring instance must also be identified.
+                    </div>
+                    <br>
+
+                    <b>Example Question 2:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Passage</u>: Coming off a bye week, the Bears battled rival Detroit Lions on Monday Night Football. The team kept the Lions from scoring until the fourth quarter, and forced four takeaways. The first turnover forced was in the first half, when Lance Briggs stripped the ball from Mikel Leshoure, which was recovered by Julius Peppers. The second and third turnovers were forced in the third quarter on Zack Bowman's muffed punt recovery, and Brian Urlacher recovering Joique Bell's fumble. The final turnover occurred when Lions quarterback Matthew Stafford's pass was intercepted by D. J. Moore. The Bears struck first on Jay Cutler's touchdown pass to Brandon Marshall, and Robbie Gould kicked a field goal to increase the first half score to 10-0. During the game, Lions defensive tackle Ndamukong Suh threw Cutler to the ground, injuring his ribs. Cutler was eventually replaced by Jason Campbell for a play, before returning to the game. In the second half, Gould kicked another field goal, and prevented the Lions from scoring until the final 36 seconds of the game, when Stafford threw a 12-yard touchdown pass to Ryan Broyles to narrow the margin to six points, but the Bears sealed the victory by recovering the ensuring onside kick.
+                    <br>
+				<br>
+				<u>Original Question</u>: How many points did the Bears lead with by halftime?
+				<br>
+				<br>
+                <u>Edit 1</u>: How many more points did the Bears lead with at halftime than at the end of the game?<br>
+                <u>Edit 2</u>: How many more points did the Bears have than the Lions at halftime?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which compositional edit is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Edit 1<br>
+                    <b><em>Explanation</em></b>: Edit 1 is a better compositional edit as it adds the additional reasoning step of comparison to the lead at the end of the game. Edit 2 is just a semantic rewrite of the original question.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the edits invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>: Edit 2 is invalid<br>
+                    <b><em>Explanation</em></b>: Edit 2 is invalid as it is just a semantic rewrite of the original question. The content and reasoning steps to answer the question are the same.
+                    </div>
+                    <br>
+
+                    <b>Example Question 3:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Passage</u>: Coming off a bye week, the Bears battled rival Detroit Lions on Monday Night Football. The team kept the Lions from scoring until the fourth quarter, and forced four takeaways. The first turnover forced was in the first half, when Lance Briggs stripped the ball from Mikel Leshoure, which was recovered by Julius Peppers. The second and third turnovers were forced in the third quarter on Zack Bowman's muffed punt recovery, and Brian Urlacher recovering Joique Bell's fumble. The final turnover occurred when Lions quarterback Matthew Stafford's pass was intercepted by D. J. Moore. The Bears struck first on Jay Cutler's touchdown pass to Brandon Marshall, and Robbie Gould kicked a field goal to increase the first half score to 10-0. During the game, Lions defensive tackle Ndamukong Suh threw Cutler to the ground, injuring his ribs. Cutler was eventually replaced by Jason Campbell for a play, before returning to the game. In the second half, Gould kicked another field goal, and prevented the Lions from scoring until the final 36 seconds of the game, when Stafford threw a 12-yard touchdown pass to Ryan Broyles to narrow the margin to six points, but the Bears sealed the victory by recovering the ensuring onside kick.
+                    <br>
+				<br>
+				<u>Original Question</u>: Who threw the longest touchdown of the game?
+				<br>
+				<br>
+                <u>Edit 1</u>: Who kicked the longest field-goal of the game?<br>
+                <u>Edit 2</u>: Who threw the shortest touchdown of the game?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which compositional edit is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Edits are equally bad <br>
+                    <b><em>Explanation</em></b>: Neither edit is a good compositional edit because both fail to add a reasoning step to the original question. Instead, they change what the reasoning step is.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the edits invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>:
+						<br>
+						Edit 1 is invalid<br>
+                    	Edit 2 is invalid<br>
+                    <b><em>Explanation</em></b>: Both edits are invalid as they fail to add a reasoning step to the original question.
+                    </div>
+                    <br>
+
+                    <b>Example Question 4:</b>
+                    <div style="padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Passage</u>: Radclyffe married Anna Maria Webb on 10 July 1712. She was the eldest daughter of Sir John Webb, 3rd baronet, of Odstock, Wiltshire, and Barbara, daughter and coheiress of John Belasyse, 1st Baron Belasyse. Their only son John Radclyffe, titular 4th Earl of Derwentwater succeeded. John is generally accepted to have died at the age of 19 after a cutting for the stone. In the mid 19th century a woman claiming to be his great granddaughter and referring to herself as the Countess of Derwentwater made claim upon the Derwentwater estates, but was eventually discredited. She claimed that John had not died in 1731 but had fled to Germany to avoid an attempt on his life by the Hanoverian government. They also had a daughter, Lady Mary Radclyffe , who married Robert James Petre, 8th Baron Petre. Lady Derwentwater and her children fled to Brussels in 1721, and she died there of smallpox in 1723.
+                    <br>
+				<br>
+				<u>Original Question</u>: Who was Anna's mother?
+				<br>
+				<br>
+                <u>Edit 1</u>: Who was Anna's mother the daughter of?<br>
+                <u>Edit 2</u>: Who was Anna's father the son of?
+                    <br><br>
+                    <u>Selection 1:</u><br>
+                    <b><em>Question</em></b>: Which compositional edit is better according to the definition?<br>
+                    <b><em>Choice</em></b>: Edit 1 <br>
+                    <b><em>Explanation</em></b>: Edit 1 is valid while Edit 2 is invalid. Edit 1 adds an additional reasoning step: First Anna's mother must be identified, then the parent of Anna's mother must be identified, where only Anna's mother is required for the original question.
+                    <br><br>
+                    <u>Selection 2:</u><br>
+                    <b><em>Question</em></b>: Are either of the edits invalid according to the definition?<br>
+                    <b><em>Choice(s)</em></b>: Edit 2 is invalid <br>
+                    <b><em>Explanation</em></b>: While Edit 2 would add an additional reasoning step, there is no mention of the parents of her father in the passage. The question cannot be answered using the passage as context, making this edit invalid.
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <br>
+
+                <p style="margin-bottom: 10px;">Below is a passage and the original question, followed by two compositional edits of the original question. Please read the passage, original question, and the compositional edits and evaluate which best exhibits the goals of a compositional edit.
+                <div style="border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                <u>Passage</u>: {passage}
+					<br>
+					<br>
+					<u>Original Question</u>: {original_question}
+                </div>
+
+                <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Edit 1</u>: {edit_1}
+                </div>
+                <div style="flex: 1; border: 5px solid #00aeef; padding: 10px 20px; margin-bottom: 10px;">
+                    <u>Edit 2</u>: {edit_2}
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+<script>
+        function compositionalToggleText() {{
+            var toggleBlock = document.getElementById("compositionalToggleBlock");
+            toggleBlock.style.display = (toggleBlock.style.display === "none" ? "block" : "none");
+        }}
+        </script>

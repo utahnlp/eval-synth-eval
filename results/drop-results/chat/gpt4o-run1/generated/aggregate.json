@@ -1,0 +1,3 @@
+"Complete Bundle Results: {'f1': 0.8023, 'gen_q_f1': 0.96, 'compositional_f1': 0.6446000000000001, 'gen_q_consistency': 0.96, 'compositional_consistency': 0.64, 'bundle_consistency': 0.62, 'em': 0.8, 'gen_q_em': 0.96, 'compositional_em': 0.64, 'category_sums': {'gen_q': 48.0, 'compositional': 32.230000000000004}, 'category_counts': {'gen_q': 50, 'compositional': 50}}"
+"Incomplete Bundle Results: {'overall_f1': 0.5555555555555556, 'gen_q_f1': 0.5625, 'compositional_f1': 0.5, 'category_sums': {'gen_q': 9.0, 'compositional': 1.0}, 'category_counts': {'gen_q': 16, 'compositional': 2}}"
+"Combined Bundle Results: {'f1': 0.7646610169491526, 'gen_q_f1': 0.8636363636363636, 'compositional_f1': 0.6390384615384617}"
